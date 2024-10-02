@@ -1,0 +1,37 @@
+package groupie
+
+import (
+	"encoding/json"
+	"io"
+	"net/http"
+)
+
+type Artist struct {
+	ID           int      `json:"id"`
+	IMAGE        string   `json:"image"`
+	NAME         string   `json:"name"`
+	MEMBERS      []string `json:"members"`
+	CreationDate string   `json:"creationDate"`
+	FirstAlbum   string   `json:"firstAlbom"`
+}
+
+func FetchArtists() ([]Artist, error) {
+	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
+	if err != nil {
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+
+	var artists []Artist
+	err = json.Unmarshal(body, &artists)
+	if err != nil {
+		return nil, err
+	}
+	return artists, nil
+}

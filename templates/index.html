@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROUPIE TRACKER</title>
+</head>
+<body>
+    <h1>Artists</h1>
+    <ul>
+    {{range .}}
+        <li>
+            <img src="{{.Image}}" alt="{{.Name}}" width="100">
+            <p><strong>{{.Name}}</strong></p>
+            <p>Created: {{.CreationDate}}</p>
+            <p>First Album: {{.FirstAlbum}}</p>
+            <p>Members: {{range .Members}}{{.}}, {{end}}</p>
+        </li>
+    {{end}}
+    </ul>
+</body>
+</html>
