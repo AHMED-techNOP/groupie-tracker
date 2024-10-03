@@ -3,20 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GROUPIE TRACKER</title>
+    <title>Artists</title>
 </head>
 <body>
     <h1>Artists</h1>
-    <ul>
-    {{range .}}
-        <li>
-            <img src="{{.Image}}" alt="{{.Name}}" width="100">
-            <p><strong>{{.Name}}</strong></p>
-            <p>Created: {{.CreationDate}}</p>
-            <p>First Album: {{.FirstAlbum}}</p>
-            <p>Members: {{range .Members}}{{.}}, {{end}}</p>
-        </li>
-    {{end}}
-    </ul>
+    <div>
+        {{range .Artists}}
+            <div style="display: inline-block; margin: 10px; text-align: center;">
+                <a href="/artist?id={{.ID}}">
+                    <img src="{{.Image}}" alt="{{.Name}}" style="width: 200px; height: 200px;">
+                </a>
+                <p>{{.Name}}</p>
+            </div>
+        {{end}}
+    </div>
 </body>
 </html>

@@ -5,19 +5,30 @@ import (
 	"text/template"
 )
 
+type ArtistsPageData struct {
+	Artists []Artist
+}
+
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	artists, err := FetchArtists()
 	if err != nil {
-		http.Error(w, "error ferching data ", http.StatusInternalServerError)
+		http.Error(w, "Error fetching data", http.StatusInternalServerError)
 		return
 	}
 
+	// Prepare the data with only artist images for the home page
+	data := ArtistsPageData{
+		Artists: artists,
+	}
+
+	// Parse and execute the template for the homepage (artist images)
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
-		http.Error(w, "error parsing file :", http.StatusInternalServerError)
+		http.Error(w, "Error parsing template", http.StatusInternalServerError)
+		return
 	}
-	err = tmpl.Execute(w, artists)
+	err = tmpl.Execute(w, data)
 	if err != nil {
-		http.Error(w, "fail to show template", http.StatusInternalServerError)
+		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
 }

@@ -9,7 +9,9 @@ import (
 )
 
 func main() {
-	http.HandleFunc("/", x.HomeHandler)
+	http.HandleFunc("/", x.HomeHandler)            // Main page showing images
+	http.HandleFunc("/artist", x.ArtistDetailHandler) // Artist detail page
+
 	fmt.Println("http://localhost:8080")
 	err := http.ListenAndServe(":8080", nil)
 	if err != nil {
