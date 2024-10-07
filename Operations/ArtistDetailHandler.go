@@ -14,7 +14,7 @@ type ArtistDetailPageData struct {
 }
 
 func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
-	// Extract artist ID from URL query parameter
+	// Extract artist ID from URL
 	artistID := r.URL.Query().Get("id")
 
 	artists, err := FetchArtists()

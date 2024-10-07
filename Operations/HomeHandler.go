@@ -10,6 +10,11 @@ type ArtistsPageData struct {
 }
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.Error(w, "page not found", http.StatusNotFound)
+		return
+	}
+
 	artists, err := FetchArtists()
 	if err != nil {
 		http.Error(w, "Error fetching data", http.StatusInternalServerError)

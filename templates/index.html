@@ -4,14 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artists</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Dancing Script';
+            background: url('https://github.com/AHMED-techNOP/my-images-repo/blob/main/mw85a.gif?raw=true');
+            background-color: #1a1a1a;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff;
+        }
+        .artist-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+            padding: 10px;
+        }
+        .artist-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 15px;
+            transition: 0.2s;
+            border: 1px solid #000000;
+        }
+        .artist-card:hover {
+            transform: scale(1.4);
+        }
+        .artist-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px 8px 0 0;
+        }
+        .artist-card p {
+            margin: 10px 0 0;
+            color: #555;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
-    <h1>Artists</h1>
-    <div>
+    <h1>A R T I S T S</h1>
+    <div class="artist-container">
         {{range .Artists}}
-            <div style="display: inline-block; margin: 10px; text-align: center;">
+            <div class="artist-card">
                 <a href="/artist?id={{.ID}}">
-                    <img src="{{.Image}}" alt="{{.Name}}" style="width: 200px; height: 200px;">
+                    <img src="{{.Image}}" alt="{{.Name}}" loading="lazy">
                 </a>
                 <p>{{.Name}}</p>
             </div>
