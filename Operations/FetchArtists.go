@@ -29,9 +29,15 @@ type Relation struct {
 	ID        int                 `json:"id"`
 	Relations map[string][]string `json:"datesLocations"`
 }
+var (
+	LocationURL = "https://groupietrackers.herokuapp.com/api/locations"
+	ArtistURL = "https://groupietrackers.herokuapp.com/api/artists"
+	DatesURL =  "https://groupietrackers.herokuapp.com/api/dates"
+	RelationURL = "https://groupietrackers.herokuapp.com/api/relation"
+)
 
 func FetchArtists() ([]Artist, error) {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
+	resp, err := http.Get(ArtistURL)
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +57,7 @@ func FetchArtists() ([]Artist, error) {
 }
 
 func FetchLocations() ([]Location, error) {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/locations")
+	resp, err := http.Get(LocationURL)
 	if err != nil {
 		return nil, err
 	}
@@ -73,7 +79,7 @@ func FetchLocations() ([]Location, error) {
 }
 
 func FetchDates() ([]Date, error) {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/dates")
+	resp, err := http.Get(DatesURL)
 	if err != nil {
 		return nil, err
 	}
@@ -95,7 +101,7 @@ func FetchDates() ([]Date, error) {
 }
 
 func FetchRelations() ([]Relation, error) {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/relation")
+	resp, err := http.Get(RelationURL)
 	if err != nil {
 		return nil, err
 	}

@@ -10,14 +10,22 @@ type ArtistsPageData struct {
 }
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "GET" {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		http.ServeFile(w, r, "Error/405.html")
+		return
+	}
+
 	if r.URL.Path != "/" {
-		http.Error(w, "page not found", http.StatusNotFound)
+		w.WriteHeader(http.StatusNotFound)
+		http.ServeFile(w, r, "Error/404.html")
 		return
 	}
 
 	artists, err := FetchArtists()
 	if err != nil {
-		http.Error(w, "Error fetching data", http.StatusInternalServerError)
+		w.WriteHeader(http.StatusInternalServerError)
+		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
 
@@ -29,11 +37,14 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	// Parse and execute the template for the homepage (artist images)
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
-		http.Error(w, "Error parsing template", http.StatusInternalServerError)
+		w.WriteHeader(http.StatusInternalServerError)
+		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
 	err = tmpl.Execute(w, data)
 	if err != nil {
-		http.Error(w, "Error rendering template", http.StatusInternalServerError)
+		w.WriteHeader(http.StatusInternalServerError)
+		http.ServeFile(w, r, "Error/500.html")
+		return
 	}
 }
